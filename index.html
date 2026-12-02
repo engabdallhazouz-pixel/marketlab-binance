@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="منصة بحثية لتحليل البيانات التاريخية للأسواق باستخدام JavaScript">
+<title>MarketLab | التحليل الرياضي والإحصائي</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div><div class="eyebrow">JAVASCRIPT RESEARCH SUITE</div><h1>MarketLab <span>منصة التحليل الرياضي والإحصائي</span></h1></div><div id="connection" class="status warn">لم يتم إعداد Google Apps Script</div></header>
+<main>
+<section class="notice"><b>مصدر البيانات:</b> Binance Spot Public Market Data. تُستخدم بيانات الأسعار والشموع العامة للتحليل والبحث فقط؛ لا توجد مفاتيح تداول أو أوامر شراء/بيع. الفريم 10 دقائق يُشتق من شمعتين مكتملتين مدة كل منهما 5 دقائق.</section>
+<section class="panel controls"><div class="panel-head"><h2>مصدر البيانات والاختبار</h2><span class="muted">البيانات لا تُحفظ بصورة دائمة</span></div>
+<div class="fields">
+<label>الأداة / الرمز<input id="symbol" value="BTCUSDT" list="symbolsList" placeholder="مثال: BTCUSDT"><datalist id="symbolsList"></datalist></label>
+<label>الفريم<select id="timeframe"><option value="5m">5 دقائق</option><option value="10m">10 دقائق</option><option value="15m">15 دقيقة</option><option value="30m">30 دقيقة</option><option value="60m">60 دقيقة</option></select></label>
+<label>عدد الشموع<input id="limit" type="number" min="50" max="1000" value="1000"></label>
+<label>بداية تاريخية<input id="from" type="datetime-local"></label><label>نهاية تاريخية<input id="to" type="datetime-local"></label>
+</div><div class="actions"><button id="loadSymbols" class="secondary">تحميل أزواج Spot المتاحة</button><button id="fetch" class="primary">جلب البيانات وتحليلها</button><button id="year" class="secondary">تحديد آخر سنة</button><button id="live" class="secondary">تشغيل التحديث اللحظي</button><button id="backtest" class="secondary">اختبار تاريخي Walk-Forward</button></div>
+<p id="message" class="muted" aria-live="polite">اضبط رابط Google Apps Script في frontend/js/config.js ثم حمّل أزواج Spot.</p>
+</section>
+<section class="grid two">
+<div class="panel"><div class="panel-head"><h2>جودة البيانات</h2><span id="dataBadge" class="tag">لا توجد بيانات</span></div><div id="quality" class="metrics"><div><b>—</b><small>عدد الشموع</small></div><div><b>—</b><small>الفجوات</small></div><div><b>—</b><small>التكرارات</small></div><div><b>—</b><small>آخر تحديث</small></div></div><div class="chart-wrap"><canvas id="chart" height="300"></canvas></div><p class="muted">رسم شموع مبسط. <span id="livePrice">السعر اللحظي: —</span></p></div>
+<div class="panel"><div class="panel-head"><h2>ملخص المؤشرات</h2><span class="muted">قيم وصفية وليست توصيات</span></div><div id="indicators" class="metrics vertical"><div><b>—</b><small>SMA / EMA</small></div><div><b>—</b><small>RSI / MACD</small></div><div><b>—</b><small>ADX / ATR</small></div><div><b>—</b><small>Bollinger / Stochastic</small></div></div></div>
+</section>
+<section class="panel"><div class="panel-head"><h2>نتائج النماذج</h2><span class="muted">تحليل إحصائي للبيانات المتاحة</span></div><div class="table-scroll"><table><thead><tr><th>النموذج</th><th>النتيجة / المقياس</th><th>الحالة</th></tr></thead><tbody id="modelRows"><tr><td colspan="3" class="muted">لا توجد نتائج بعد.</td></tr></tbody></table></div></section>
+<section class="panel"><div class="panel-head"><h2>التقييم التاريخي</h2><span id="testStatus" class="tag">لم يبدأ</span></div><div id="backtestResults" class="metrics"><div><b>—</b><small>MAE</small></div><div><b>—</b><small>RMSE</small></div><div><b>—</b><small>Directional Accuracy</small></div><div><b>—</b><small>عدد التوقعات</small></div></div><p id="historyNote" class="muted">لن يُعلن اكتمال اختبار سنة كاملة إلا إذا كانت التواريخ الفعلية للبيانات تغطي سنة كاملة.</p></section>
+<section class="panel"><div class="panel-head"><h2>سجل النظام</h2><span class="muted">آخر الأحداث</span></div><ol id="logs" class="logs"><li>تم تحميل الواجهة.</li></ol></section>
+</main><footer>MarketLab Research · لا تنفذ صفقات ولا تصدر توصيات مالية · لا توجد بيانات تجريبية مضمّنة</footer>
+<script type="module" src="js/app.js"></script>
+</body></html>
